@@ -1,0 +1,4 @@
+body: solids=1 volume=15.34 cm3  print footprint 32 x 74 mm, height 22 mm  3mf watertight=True bodies=1
+coupler: solids=1 volume=2.50 cm3  print footprint 21 x 21 mm, height 10 mm  3mf watertight=True bodies=1
+pusher: solids=1 volume=14.49 cm3  print footprint 43 x 43 mm, height 19 mm  3mf watertight=True bodies=1
+syringe_driver_plate.3mf: all three parts side by side in print orientation

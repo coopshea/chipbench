@@ -1,0 +1,199 @@
+{
+ "name": "ref_tjunction",
+ "process": "form_enclosed",
+ "size": [
+  60,
+  25,
+  4.0
+ ],
+ "notes": "",
+ "limits": {
+  "status": "assumed. Printer is a Form 4 (50 um pixels); Clear V5 for see-through chips. Replace after the coupon print.",
+  "min_width": 0.5,
+  "min_depth": 0.5,
+  "max_aspect": 3.0,
+  "min_wall": 0.5,
+  "min_roof": 0.4,
+  "min_floor": 1.0,
+  "edge_margin": 1.5,
+  "max_len_over_width": 120,
+  "port_dias": [
+   0.9,
+   1.3,
+   1.6,
+   2.0
+  ],
+  "min_port_pitch": 5.0
+ },
+ "checks": [
+  {
+   "check": "width main",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "depth main",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "aspect main",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width side",
+   "pass": true,
+   "detail": "0.6 mm, limit 0.5"
+  },
+  {
+   "check": "depth side",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "aspect side",
+   "pass": true,
+   "detail": "depth/width 1.33, limit 3.0"
+  },
+  {
+   "check": "inside body",
+   "pass": true,
+   "detail": "network bounds (7.2, 4.2, 52.8, 13.3), body 60 x 25, margin 1.5"
+  },
+  {
+   "check": "roof",
+   "pass": true,
+   "detail": "0.6 mm, limit 0.4"
+  },
+  {
+   "check": "floor",
+   "pass": true,
+   "detail": "2.60 mm under the deepest channel, limit 1.0"
+  },
+  {
+   "check": "drain main",
+   "pass": true,
+   "detail": "44.0 mm long, heuristic limit 96 mm for resin to wash out"
+  },
+  {
+   "check": "drain side",
+   "pass": true,
+   "detail": "7.5 mm long, heuristic limit 72 mm for resin to wash out"
+  },
+  {
+   "check": "port dia oil",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia water",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port spacing oil/water",
+   "pass": true,
+   "detail": "14.2 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing oil/out",
+   "pass": true,
+   "detail": "44.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing water/out",
+   "pass": true,
+   "detail": "32.9 mm, limit 5.0"
+  },
+  {
+   "check": "port on channel oil",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel water",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 4 nodes has ['inlet', 'outlet']"
+  }
+ ],
+ "passed": true,
+ "flows": [
+  {
+   "channel": "main",
+   "from": [
+    8.0,
+    12.5
+   ],
+   "to": [
+    20.0,
+    12.5
+   ],
+   "len_mm": 12.0,
+   "q_ul_min": 132.14471880898174,
+   "v_mm_s": 3.441268718983899,
+   "Re": 0.09176716583957066,
+   "dp_Pa": 62.779902305787346
+  },
+  {
+   "channel": "main",
+   "from": [
+    20.0,
+    12.5
+   ],
+   "to": [
+    52.0,
+    12.5
+   ],
+   "len_mm": 32.0,
+   "q_ul_min": 368.6726255032194,
+   "v_mm_s": 9.60084962247967,
+   "Re": 0.2560226565994579,
+   "dp_Pa": 467.0683600125244
+  },
+  {
+   "channel": "side",
+   "from": [
+    20.0,
+    5.0
+   ],
+   "to": [
+    20.0,
+    12.5
+   ],
+   "len_mm": 7.5,
+   "q_ul_min": 236.52790669423936,
+   "v_mm_s": 8.212774537994422,
+   "Re": 5.6316168260533175,
+   "dp_Pa": 3.8923102075802944
+  }
+ ],
+ "prediction": {
+  "kind": "droplet_tjunction",
+  "Qd_ul_min": 236.52790669423936,
+  "Qc_ul_min": 132.14471880898174,
+  "Ca": 0.020647612313903396,
+  "backflow": false,
+  "regime": "dripping (shear sets size; the plug formula is not valid)",
+  "plug_length_mm": 2.2319325589463532,
+  "plug_volume_ul": 1.4284368377256662,
+  "equiv_sphere_dia_mm": 1.3972929669290066,
+  "drops_per_s": 2.75975225093881,
+  "basis": "Garstecki 2006: L/w = 1 + alpha*Qd/Qc, alpha about 1, interfacial tension assumed"
+ }
+}

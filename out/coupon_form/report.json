@@ -1,0 +1,936 @@
+{
+ "name": "coupon_form",
+ "process": "form_enclosed",
+ "size": [
+  50,
+  41,
+  3.5
+ ],
+ "notes": "",
+ "limits": {
+  "status": "assumed (printer model and resin not confirmed; replace after the coupon print)",
+  "min_width": 0.5,
+  "min_depth": 0.5,
+  "max_aspect": 3.0,
+  "min_wall": 0.5,
+  "min_roof": 0.4,
+  "min_floor": 1.0,
+  "edge_margin": 1.5,
+  "max_len_over_width": 120,
+  "port_dias": [
+   0.9,
+   1.3,
+   1.6,
+   2.0
+  ],
+  "min_port_pitch": 5.0
+ },
+ "checks": [
+  {
+   "check": "width c0.3",
+   "pass": false,
+   "detail": "0.3 mm, limit 0.5"
+  },
+  {
+   "check": "depth c0.3",
+   "pass": false,
+   "detail": "0.3 mm, limit 0.5"
+  },
+  {
+   "check": "aspect c0.3",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width c0.4",
+   "pass": false,
+   "detail": "0.4 mm, limit 0.5"
+  },
+  {
+   "check": "depth c0.4",
+   "pass": false,
+   "detail": "0.4 mm, limit 0.5"
+  },
+  {
+   "check": "aspect c0.4",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width c0.5",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.5"
+  },
+  {
+   "check": "depth c0.5",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.5"
+  },
+  {
+   "check": "aspect c0.5",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width c0.6",
+   "pass": true,
+   "detail": "0.6 mm, limit 0.5"
+  },
+  {
+   "check": "depth c0.6",
+   "pass": true,
+   "detail": "0.6 mm, limit 0.5"
+  },
+  {
+   "check": "aspect c0.6",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width c0.8",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "depth c0.8",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "aspect c0.8",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width c1.0",
+   "pass": true,
+   "detail": "1.0 mm, limit 0.5"
+  },
+  {
+   "check": "depth c1.0",
+   "pass": true,
+   "detail": "1.0 mm, limit 0.5"
+  },
+  {
+   "check": "aspect c1.0",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width c1.2",
+   "pass": true,
+   "detail": "1.2 mm, limit 0.5"
+  },
+  {
+   "check": "depth c1.2",
+   "pass": true,
+   "detail": "1.2 mm, limit 0.5"
+  },
+  {
+   "check": "aspect c1.2",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "inside body",
+   "pass": true,
+   "detail": "network bounds (5.2, 3.2, 44.8, 37.8), body 50 x 41, margin 1.5"
+  },
+  {
+   "check": "roof",
+   "pass": true,
+   "detail": "0.6 mm, limit 0.4"
+  },
+  {
+   "check": "floor",
+   "pass": true,
+   "detail": "1.70 mm under the deepest channel, limit 1.0"
+  },
+  {
+   "check": "drain c0.3",
+   "pass": false,
+   "detail": "38.0 mm long, heuristic limit 36 mm for resin to wash out"
+  },
+  {
+   "check": "drain c0.4",
+   "pass": true,
+   "detail": "38.0 mm long, heuristic limit 48 mm for resin to wash out"
+  },
+  {
+   "check": "drain c0.5",
+   "pass": true,
+   "detail": "38.0 mm long, heuristic limit 60 mm for resin to wash out"
+  },
+  {
+   "check": "drain c0.6",
+   "pass": true,
+   "detail": "38.0 mm long, heuristic limit 72 mm for resin to wash out"
+  },
+  {
+   "check": "drain c0.8",
+   "pass": true,
+   "detail": "38.0 mm long, heuristic limit 96 mm for resin to wash out"
+  },
+  {
+   "check": "drain c1.0",
+   "pass": true,
+   "detail": "38.0 mm long, heuristic limit 120 mm for resin to wash out"
+  },
+  {
+   "check": "drain c1.2",
+   "pass": true,
+   "detail": "38.0 mm long, heuristic limit 144 mm for resin to wash out"
+  },
+  {
+   "check": "port dia in0.3",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out0.3",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia in0.4",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out0.4",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia in0.5",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out0.5",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia in0.6",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out0.6",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia in0.8",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out0.8",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia in1.0",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out1.0",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia in1.2",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out1.2",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port spacing in0.3/out0.3",
+   "pass": true,
+   "detail": "38.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/in0.4",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/out0.4",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/in0.5",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/out0.5",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/in0.6",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/out0.6",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/in0.8",
+   "pass": true,
+   "detail": "22.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/out0.8",
+   "pass": true,
+   "detail": "43.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/in1.0",
+   "pass": true,
+   "detail": "27.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/out1.0",
+   "pass": true,
+   "detail": "46.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/in1.2",
+   "pass": true,
+   "detail": "33.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.3/out1.2",
+   "pass": true,
+   "detail": "50.3 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/in0.4",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/out0.4",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/in0.5",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/out0.5",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/in0.6",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/out0.6",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/in0.8",
+   "pass": true,
+   "detail": "43.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/out0.8",
+   "pass": true,
+   "detail": "22.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/in1.0",
+   "pass": true,
+   "detail": "46.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/out1.0",
+   "pass": true,
+   "detail": "27.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/in1.2",
+   "pass": true,
+   "detail": "50.3 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.3/out1.2",
+   "pass": true,
+   "detail": "33.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/out0.4",
+   "pass": true,
+   "detail": "38.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/in0.5",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/out0.5",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/in0.6",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/out0.6",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/in0.8",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/out0.8",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/in1.0",
+   "pass": true,
+   "detail": "22.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/out1.0",
+   "pass": true,
+   "detail": "43.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/in1.2",
+   "pass": true,
+   "detail": "27.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.4/out1.2",
+   "pass": true,
+   "detail": "46.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/in0.5",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/out0.5",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/in0.6",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/out0.6",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/in0.8",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/out0.8",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/in1.0",
+   "pass": true,
+   "detail": "43.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/out1.0",
+   "pass": true,
+   "detail": "22.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/in1.2",
+   "pass": true,
+   "detail": "46.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.4/out1.2",
+   "pass": true,
+   "detail": "27.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/out0.5",
+   "pass": true,
+   "detail": "38.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/in0.6",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/out0.6",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/in0.8",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/out0.8",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/in1.0",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/out1.0",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/in1.2",
+   "pass": true,
+   "detail": "22.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.5/out1.2",
+   "pass": true,
+   "detail": "43.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/in0.6",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/out0.6",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/in0.8",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/out0.8",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/in1.0",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/out1.0",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/in1.2",
+   "pass": true,
+   "detail": "43.9 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.5/out1.2",
+   "pass": true,
+   "detail": "22.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.6/out0.6",
+   "pass": true,
+   "detail": "38.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.6/in0.8",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.6/out0.8",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.6/in1.0",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.6/out1.0",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.6/in1.2",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.6/out1.2",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.6/in0.8",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.6/out0.8",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.6/in1.0",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.6/out1.0",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.6/in1.2",
+   "pass": true,
+   "detail": "41.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.6/out1.2",
+   "pass": true,
+   "detail": "16.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.8/out0.8",
+   "pass": true,
+   "detail": "38.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.8/in1.0",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.8/out1.0",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.8/in1.2",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in0.8/out1.2",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.8/in1.0",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.8/out1.0",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.8/in1.2",
+   "pass": true,
+   "detail": "39.6 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out0.8/out1.2",
+   "pass": true,
+   "detail": "11.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in1.0/out1.0",
+   "pass": true,
+   "detail": "38.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in1.0/in1.2",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in1.0/out1.2",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out1.0/in1.2",
+   "pass": true,
+   "detail": "38.4 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing out1.0/out1.2",
+   "pass": true,
+   "detail": "5.5 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing in1.2/out1.2",
+   "pass": true,
+   "detail": "38.0 mm, limit 5.0"
+  },
+  {
+   "check": "port on channel in0.3",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out0.3",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel in0.4",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out0.4",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel in0.5",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out0.5",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel in0.6",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out0.6",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel in0.8",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out0.8",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel in1.0",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out1.0",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel in1.2",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out1.2",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 2 nodes has ['inlet', 'outlet']"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 2 nodes has ['inlet', 'outlet']"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 2 nodes has ['inlet', 'outlet']"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 2 nodes has ['inlet', 'outlet']"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 2 nodes has ['inlet', 'outlet']"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 2 nodes has ['inlet', 'outlet']"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 2 nodes has ['inlet', 'outlet']"
+  }
+ ],
+ "passed": false,
+ "flows": [
+  {
+   "channel": "c0.3",
+   "from": [
+    6.0,
+    4.0
+   ],
+   "to": [
+    44.0,
+    4.0
+   ],
+   "len_mm": 38.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "c0.4",
+   "from": [
+    6.0,
+    9.5
+   ],
+   "to": [
+    44.0,
+    9.5
+   ],
+   "len_mm": 38.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "c0.5",
+   "from": [
+    6.0,
+    15.0
+   ],
+   "to": [
+    44.0,
+    15.0
+   ],
+   "len_mm": 38.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "c0.6",
+   "from": [
+    6.0,
+    20.5
+   ],
+   "to": [
+    44.0,
+    20.5
+   ],
+   "len_mm": 38.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "c0.8",
+   "from": [
+    6.0,
+    26.0
+   ],
+   "to": [
+    44.0,
+    26.0
+   ],
+   "len_mm": 38.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "c1.0",
+   "from": [
+    6.0,
+    31.5
+   ],
+   "to": [
+    44.0,
+    31.5
+   ],
+   "len_mm": 38.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "c1.2",
+   "from": [
+    6.0,
+    37.0
+   ],
+   "to": [
+    44.0,
+    37.0
+   ],
+   "len_mm": 38.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  }
+ ],
+ "prediction": {},
+ "solid": {
+  "valid": true,
+  "solids": 1,
+  "void_ul": 198.25
+ }
+}

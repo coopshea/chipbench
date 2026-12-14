@@ -1,0 +1,345 @@
+{
+ "name": "key_t2",
+ "process": "form_enclosed",
+ "size": [
+  75,
+  25,
+  4.0
+ ],
+ "notes": "",
+ "limits": {
+  "status": "assumed. Printer is a Form 4 (50 um pixels); Clear V5 for see-through chips. Replace after the coupon print.",
+  "min_width": 0.5,
+  "min_depth": 0.5,
+  "max_aspect": 3.0,
+  "min_wall": 0.5,
+  "min_roof": 0.4,
+  "min_floor": 1.0,
+  "edge_margin": 1.5,
+  "max_len_over_width": 120,
+  "port_dias": [
+   0.9,
+   1.3,
+   1.6,
+   2.0
+  ],
+  "min_port_pitch": 5.0
+ },
+ "checks": [
+  {
+   "check": "width inA",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "depth inA",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "aspect inA",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width inB",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "depth inB",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "aspect inB",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width mix",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "depth mix",
+   "pass": true,
+   "detail": "0.8 mm, limit 0.5"
+  },
+  {
+   "check": "aspect mix",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "inside body",
+   "pass": true,
+   "detail": "network bounds (7.2, 5.6, 67.8, 19.4), body 75 x 25, margin 1.5"
+  },
+  {
+   "check": "roof",
+   "pass": true,
+   "detail": "0.6 mm, limit 0.4"
+  },
+  {
+   "check": "floor",
+   "pass": true,
+   "detail": "2.60 mm under the deepest channel, limit 1.0"
+  },
+  {
+   "check": "drain inA",
+   "pass": true,
+   "detail": "10.0 mm long, heuristic limit 96 mm for resin to wash out"
+  },
+  {
+   "check": "drain inB",
+   "pass": true,
+   "detail": "10.0 mm long, heuristic limit 96 mm for resin to wash out"
+  },
+  {
+   "check": "drain mix",
+   "pass": true,
+   "detail": "90.0 mm long, heuristic limit 96 mm for resin to wash out"
+  },
+  {
+   "check": "port dia A",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia B",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port spacing A/B",
+   "pass": true,
+   "detail": "12.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing A/out",
+   "pass": true,
+   "detail": "59.3 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing B/out",
+   "pass": true,
+   "detail": "59.3 mm, limit 5.0"
+  },
+  {
+   "check": "self wall mix",
+   "pass": true,
+   "detail": "5.70 mm between passes, limit 0.5"
+  },
+  {
+   "check": "port on channel A",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel B",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 12 nodes has ['inlet', 'outlet']"
+  }
+ ],
+ "passed": true,
+ "flows": [
+  {
+   "channel": "inA",
+   "from": [
+    8.0,
+    6.5
+   ],
+   "to": [
+    16.0,
+    12.5
+   ],
+   "len_mm": 10.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "inB",
+   "from": [
+    8.0,
+    18.5
+   ],
+   "to": [
+    16.0,
+    12.5
+   ],
+   "len_mm": 10.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    16.0,
+    12.5
+   ],
+   "to": [
+    18.0,
+    12.5
+   ],
+   "len_mm": 2.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    18.0,
+    12.5
+   ],
+   "to": [
+    18.0,
+    19.0
+   ],
+   "len_mm": 6.5,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    18.0,
+    19.0
+   ],
+   "to": [
+    33.666666666666664,
+    19.0
+   ],
+   "len_mm": 15.667,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    33.666666666666664,
+    19.0
+   ],
+   "to": [
+    33.666666666666664,
+    6.0
+   ],
+   "len_mm": 13.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    33.666666666666664,
+    6.0
+   ],
+   "to": [
+    49.33333333333333,
+    6.0
+   ],
+   "len_mm": 15.667,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    49.33333333333333,
+    6.0
+   ],
+   "to": [
+    49.33333333333333,
+    19.0
+   ],
+   "len_mm": 13.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    49.33333333333333,
+    19.0
+   ],
+   "to": [
+    65.0,
+    19.0
+   ],
+   "len_mm": 15.667,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    65.0,
+    19.0
+   ],
+   "to": [
+    65.0,
+    12.5
+   ],
+   "len_mm": 6.5,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  },
+  {
+   "channel": "mix",
+   "from": [
+    65.0,
+    12.5
+   ],
+   "to": [
+    67.0,
+    12.5
+   ],
+   "len_mm": 2.0,
+   "q_ul_min": 0.0,
+   "v_mm_s": 0.0,
+   "Re": 0.0,
+   "dp_Pa": 0.0
+  }
+ ],
+ "prediction": {},
+ "solid": {
+  "valid": true,
+  "solids": 1,
+  "void_ul": 78.36
+ }
+}

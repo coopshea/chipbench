@@ -1,0 +1,1309 @@
+{
+  "_about": {
+    "written": "2026-12-13",
+    "status": "Design intent and model predictions only. Nothing here has been printed, sealed, filled or measured.",
+    "slide_mm": [
+      75,
+      25,
+      4
+    ],
+    "origin": "one corner of the top face; x along the 75 mm length, y along the 25 mm width",
+    "process": "form_open (Form 4, Clear V5, open channels on the top face, sealed with PCR film, blind 1.3 mm ports)",
+    "flow_model": "chipbench.py solve_flow (laminar resistance network, rectangular-channel formula, gravity heads). Bends, port losses, film sag, capillary pressure at menisci and shear thinning are not modelled.",
+    "restrictor_note": "Where a restrictor needle is listed it is modelled as a 12.7 mm tube of the nominal bore (27G 0.21 mm, 30G 0.159 mm). Real bores vary by maker; resistance goes with bore^-4, so treat every flow below as +/-50% until weighed. The 300 mm x 1 mm silicone tube in series (1.2e10 Pa.s/m3 for water) is neglected next to the needle on those ports.",
+    "heads": "mm of liquid above the free surface of the waste dish; the outlet tube end must be submerged so that no drop forms (a 2 mm drop holds roughly 15 mm of head, my estimate)",
+    "source_tags": "every number in 'predicted' is a calculation by this session, not a measurement"
+  },
+  "titration_chip": {
+    "rank": 1,
+    "purpose": "Flow-ratio titration: vitamin C in juice against iodine with starch (headline), acidity against baking soda with bromothymol blue (first light), hardness against EDTA (weak signal).",
+    "channels": [
+      {
+        "name": "inA",
+        "width_mm": 0.3,
+        "depth_mm": 0.3,
+        "length_mm": 89.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 8.01,
+        "role": "sample inlet + on-chip resistor (meander)",
+        "centerline_mm": [
+          [
+            6.0,
+            5.5
+          ],
+          [
+            8.0,
+            5.5
+          ],
+          [
+            8.0,
+            8.273
+          ],
+          [
+            9.364,
+            8.273
+          ],
+          [
+            9.364,
+            2.727
+          ],
+          [
+            10.727,
+            2.727
+          ],
+          [
+            10.727,
+            8.273
+          ],
+          [
+            12.091,
+            8.273
+          ],
+          [
+            12.091,
+            2.727
+          ],
+          [
+            13.455,
+            2.727
+          ],
+          [
+            13.455,
+            8.273
+          ],
+          [
+            14.818,
+            8.273
+          ],
+          [
+            14.818,
+            2.727
+          ],
+          [
+            16.182,
+            2.727
+          ],
+          [
+            16.182,
+            8.273
+          ],
+          [
+            17.545,
+            8.273
+          ],
+          [
+            17.545,
+            2.727
+          ],
+          [
+            18.909,
+            2.727
+          ],
+          [
+            18.909,
+            8.273
+          ],
+          [
+            20.273,
+            8.273
+          ],
+          [
+            20.273,
+            2.727
+          ],
+          [
+            21.636,
+            2.727
+          ],
+          [
+            21.636,
+            8.273
+          ],
+          [
+            23.0,
+            8.273
+          ],
+          [
+            23.0,
+            5.5
+          ],
+          [
+            25.0,
+            5.5
+          ],
+          [
+            27,
+            5.5
+          ],
+          [
+            27,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "inB",
+        "width_mm": 0.3,
+        "depth_mm": 0.3,
+        "length_mm": 89.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 8.01,
+        "role": "titrant inlet + on-chip resistor (meander)",
+        "centerline_mm": [
+          [
+            6.0,
+            19.5
+          ],
+          [
+            8.0,
+            19.5
+          ],
+          [
+            8.0,
+            22.273
+          ],
+          [
+            9.364,
+            22.273
+          ],
+          [
+            9.364,
+            16.727
+          ],
+          [
+            10.727,
+            16.727
+          ],
+          [
+            10.727,
+            22.273
+          ],
+          [
+            12.091,
+            22.273
+          ],
+          [
+            12.091,
+            16.727
+          ],
+          [
+            13.455,
+            16.727
+          ],
+          [
+            13.455,
+            22.273
+          ],
+          [
+            14.818,
+            22.273
+          ],
+          [
+            14.818,
+            16.727
+          ],
+          [
+            16.182,
+            16.727
+          ],
+          [
+            16.182,
+            22.273
+          ],
+          [
+            17.545,
+            22.273
+          ],
+          [
+            17.545,
+            16.727
+          ],
+          [
+            18.909,
+            16.727
+          ],
+          [
+            18.909,
+            22.273
+          ],
+          [
+            20.273,
+            22.273
+          ],
+          [
+            20.273,
+            16.727
+          ],
+          [
+            21.636,
+            16.727
+          ],
+          [
+            21.636,
+            22.273
+          ],
+          [
+            23.0,
+            22.273
+          ],
+          [
+            23.0,
+            19.5
+          ],
+          [
+            25.0,
+            19.5
+          ],
+          [
+            27,
+            19.5
+          ],
+          [
+            27,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "mix",
+        "width_mm": 0.3,
+        "depth_mm": 0.6,
+        "length_mm": 300.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 54.0,
+        "role": "diffusion mixer, streams side by side across the 0.3 mm width",
+        "centerline_mm": [
+          [
+            27.0,
+            12.5
+          ],
+          [
+            29.0,
+            12.5
+          ],
+          [
+            29.0,
+            20.294
+          ],
+          [
+            30.824,
+            20.294
+          ],
+          [
+            30.824,
+            4.706
+          ],
+          [
+            32.647,
+            4.706
+          ],
+          [
+            32.647,
+            20.294
+          ],
+          [
+            34.471,
+            20.294
+          ],
+          [
+            34.471,
+            4.706
+          ],
+          [
+            36.294,
+            4.706
+          ],
+          [
+            36.294,
+            20.294
+          ],
+          [
+            38.118,
+            20.294
+          ],
+          [
+            38.118,
+            4.706
+          ],
+          [
+            39.941,
+            4.706
+          ],
+          [
+            39.941,
+            20.294
+          ],
+          [
+            41.765,
+            20.294
+          ],
+          [
+            41.765,
+            4.706
+          ],
+          [
+            43.588,
+            4.706
+          ],
+          [
+            43.588,
+            20.294
+          ],
+          [
+            45.412,
+            20.294
+          ],
+          [
+            45.412,
+            4.706
+          ],
+          [
+            47.235,
+            4.706
+          ],
+          [
+            47.235,
+            20.294
+          ],
+          [
+            49.059,
+            20.294
+          ],
+          [
+            49.059,
+            4.706
+          ],
+          [
+            50.882,
+            4.706
+          ],
+          [
+            50.882,
+            20.294
+          ],
+          [
+            52.706,
+            20.294
+          ],
+          [
+            52.706,
+            4.706
+          ],
+          [
+            54.529,
+            4.706
+          ],
+          [
+            54.529,
+            20.294
+          ],
+          [
+            56.353,
+            20.294
+          ],
+          [
+            56.353,
+            4.706
+          ],
+          [
+            58.176,
+            4.706
+          ],
+          [
+            58.176,
+            20.294
+          ],
+          [
+            60.0,
+            20.294
+          ],
+          [
+            60.0,
+            12.5
+          ],
+          [
+            62.0,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "pad",
+        "width_mm": 2.0,
+        "depth_mm": 2.0,
+        "length_mm": 4.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 16.0,
+        "role": "viewing pad, 2 mm optical path",
+        "centerline_mm": [
+          [
+            62,
+            12.5
+          ],
+          [
+            66,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "exit",
+        "width_mm": 0.5,
+        "depth_mm": 0.6,
+        "length_mm": 4.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 1.2,
+        "role": "to waste port",
+        "centerline_mm": [
+          [
+            66,
+            12.5
+          ],
+          [
+            70,
+            12.5
+          ]
+        ]
+      }
+    ],
+    "ports": [
+      {
+        "name": "sample",
+        "role": "inlet",
+        "xy_mm": [
+          6,
+          5.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      },
+      {
+        "name": "titrant",
+        "role": "inlet",
+        "xy_mm": [
+          6,
+          19.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      },
+      {
+        "name": "waste",
+        "role": "outlet",
+        "xy_mm": [
+          70,
+          12.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      }
+    ],
+    "process_check": "all chipbench.check() rules pass against the ASSUMED form_open limits in process.yaml",
+    "external": {
+      "restrictor_each_inlet": "30G x 1/2 in blunt needle in line (between syringe and tube)",
+      "inlet_tube": "1 mm ID silicone, 300 mm (keep the iodine line as short as possible: silicone takes up iodine)",
+      "outlet": "18G needle + 100 mm tube, end submerged in a waste dish"
+    },
+    "liquids": {
+      "sample": "juice diluted 1:5 in 0.25% w/v cooked starch, about 1.0-1.1 mPa.s assumed (undiluted juice 1.3-2 mPa.s shifts the ratio; see predicted.viscosity_sensitivity)",
+      "titrant": "0.5 mmol/L iodine in dilute KI (Lugol's 2% diluted about 1:160, or the Canterbury 5 mmol/L recipe diluted 1:10), 1.0 mPa.s",
+      "standard": "250 mg vitamin C tablet in 500 mL water = 500 mg/L = 2.84 mmol/L, then diluted 1:5 the same way as the juice"
+    },
+    "intended_heads_mm": {
+      "titrant": 100,
+      "sample": "40 to 300, searched by the controller",
+      "note": "keep both between 40 and 400; above about 5:1 head ratio the model predicts the weaker stream is pushed backwards"
+    },
+    "readout": {
+      "where": "pad",
+      "what": "mean of the red channel (starch-iodine absorbs 580-620 nm) relative to a water-filled reference image",
+      "endpoint": "lowest sample:titrant ratio at which the pad stays at the blank level",
+      "flow_ratio_check": "stream-width fraction at the junction (iodine side is brown) and/or weighing each outlet-side syringe loss"
+    },
+    "predicted": {
+      "table": [
+        {
+          "head_sample_mm": 60,
+          "head_titrant_mm": 60,
+          "q_sample_ul_min": 19.431,
+          "q_titrant_ul_min": 19.431,
+          "ratio_sample_to_titrant": 1.0,
+          "q_total_ul_min": 38.862,
+          "v_mix_mm_s": 3.598,
+          "Re_mix": 1.439,
+          "Pe_mix": 1799,
+          "residence_mix_s": 83.372,
+          "pad_flush_s": 24.703
+        },
+        {
+          "head_sample_mm": 100,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 32.385,
+          "q_titrant_ul_min": 32.385,
+          "ratio_sample_to_titrant": 1.0,
+          "q_total_ul_min": 64.77,
+          "v_mix_mm_s": 5.997,
+          "Re_mix": 2.399,
+          "Pe_mix": 2999,
+          "residence_mix_s": 50.023,
+          "pad_flush_s": 14.822
+        },
+        {
+          "head_sample_mm": 150,
+          "head_titrant_mm": 150,
+          "q_sample_ul_min": 48.578,
+          "q_titrant_ul_min": 48.578,
+          "ratio_sample_to_titrant": 1.0,
+          "q_total_ul_min": 97.155,
+          "v_mix_mm_s": 8.996,
+          "Re_mix": 3.598,
+          "Pe_mix": 4498,
+          "residence_mix_s": 33.349,
+          "pad_flush_s": 9.881
+        },
+        {
+          "head_sample_mm": 40,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 7.525,
+          "q_titrant_ul_min": 37.814,
+          "ratio_sample_to_titrant": 0.199,
+          "q_total_ul_min": 45.339,
+          "v_mix_mm_s": 4.198,
+          "Re_mix": 1.679,
+          "Pe_mix": 2099,
+          "residence_mix_s": 71.461,
+          "pad_flush_s": 21.174
+        },
+        {
+          "head_sample_mm": 60,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 15.812,
+          "q_titrant_ul_min": 36.004,
+          "ratio_sample_to_titrant": 0.439,
+          "q_total_ul_min": 51.816,
+          "v_mix_mm_s": 4.798,
+          "Re_mix": 1.919,
+          "Pe_mix": 2399,
+          "residence_mix_s": 62.529,
+          "pad_flush_s": 18.527
+        },
+        {
+          "head_sample_mm": 80,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 24.098,
+          "q_titrant_ul_min": 34.195,
+          "ratio_sample_to_titrant": 0.705,
+          "q_total_ul_min": 58.293,
+          "v_mix_mm_s": 5.398,
+          "Re_mix": 2.159,
+          "Pe_mix": 2699,
+          "residence_mix_s": 55.581,
+          "pad_flush_s": 16.468
+        },
+        {
+          "head_sample_mm": 120,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 40.672,
+          "q_titrant_ul_min": 30.575,
+          "ratio_sample_to_titrant": 1.33,
+          "q_total_ul_min": 71.247,
+          "v_mix_mm_s": 6.597,
+          "Re_mix": 2.639,
+          "Pe_mix": 3298,
+          "residence_mix_s": 45.475,
+          "pad_flush_s": 13.474
+        },
+        {
+          "head_sample_mm": 150,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 53.102,
+          "q_titrant_ul_min": 27.861,
+          "ratio_sample_to_titrant": 1.906,
+          "q_total_ul_min": 80.963,
+          "v_mix_mm_s": 7.497,
+          "Re_mix": 2.999,
+          "Pe_mix": 3748,
+          "residence_mix_s": 40.018,
+          "pad_flush_s": 11.857
+        },
+        {
+          "head_sample_mm": 200,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 73.819,
+          "q_titrant_ul_min": 23.337,
+          "ratio_sample_to_titrant": 3.163,
+          "q_total_ul_min": 97.155,
+          "v_mix_mm_s": 8.996,
+          "Re_mix": 3.598,
+          "Pe_mix": 4498,
+          "residence_mix_s": 33.349,
+          "pad_flush_s": 9.881
+        },
+        {
+          "head_sample_mm": 300,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 115.252,
+          "q_titrant_ul_min": 14.289,
+          "ratio_sample_to_titrant": 8.066,
+          "q_total_ul_min": 129.541,
+          "v_mix_mm_s": 11.994,
+          "Re_mix": 4.798,
+          "Pe_mix": 5997,
+          "residence_mix_s": 25.011,
+          "pad_flush_s": 7.411
+        },
+        {
+          "head_sample_mm": 400,
+          "head_titrant_mm": 100,
+          "q_sample_ul_min": 156.686,
+          "q_titrant_ul_min": 5.24,
+          "ratio_sample_to_titrant": 29.901,
+          "q_total_ul_min": 161.926,
+          "v_mix_mm_s": 14.993,
+          "Re_mix": 5.997,
+          "Pe_mix": 7497,
+          "residence_mix_s": 20.009,
+          "pad_flush_s": 5.929
+        }
+      ],
+      "mix_channel_volume_ul": 54.0,
+      "pad_volume_ul": 16,
+      "diffusion_time_s": {
+        "basis": "two streams side by side across w = 0.3 mm; slowest mode decays with tau = w^2/(pi^2 D); about 3 tau for 95% uniform",
+        "tau_fast_species": 9.1,
+        "three_tau_fast_species": 27,
+        "tau_slow_species": 15.2,
+        "three_tau_slow_species": 46,
+        "chipbench_w2_over_D": 150,
+        "fast_species_D_m2_s": 1e-09,
+        "slow_species_D_m2_s": 6e-10
+      },
+      "viscosity_sensitivity": "with the sample at 1.5 mPa.s and equal 100 mm heads the model gives 21.3 : 31.9 uL/min instead of 32.4 : 32.4",
+      "absorbance": "starch-iodine at 25 umol/L excess I2 (10% past endpoint), assumed eps 3e4 L/mol/cm (no reliable literature value): A about 0.15 at the 2 mm pad, 0.045 at 0.6 mm"
+    }
+  },
+  "gel_thread_chip": {
+    "rank": 2,
+    "purpose": "Flow focusing of dyed sodium alginate by a water sheath; the focused stream leaves through the outlet tube into a calcium chloride bath and gels there. Target: thread diameter set on request by the core:sheath flow ratio.",
+    "channels": [
+      {
+        "name": "core",
+        "width_mm": 0.6,
+        "depth_mm": 0.5,
+        "length_mm": 22.0,
+        "fluid_viscosity_mPas": 200.0,
+        "volume_ul": 6.6,
+        "role": "alginate",
+        "centerline_mm": [
+          [
+            8,
+            12.5
+          ],
+          [
+            30,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "sheath1",
+        "width_mm": 0.5,
+        "depth_mm": 0.5,
+        "length_mm": 18.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 4.5,
+        "role": "water sheath",
+        "centerline_mm": [
+          [
+            20,
+            4.5
+          ],
+          [
+            30,
+            4.5
+          ],
+          [
+            30,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "sheath2",
+        "width_mm": 0.5,
+        "depth_mm": 0.5,
+        "length_mm": 18.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 4.5,
+        "role": "water sheath",
+        "centerline_mm": [
+          [
+            20,
+            20.5
+          ],
+          [
+            30,
+            20.5
+          ],
+          [
+            30,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "out",
+        "width_mm": 1.0,
+        "depth_mm": 0.5,
+        "length_mm": 36.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 18.0,
+        "role": "focused co-flow, viewing region x = 32 to 60",
+        "centerline_mm": [
+          [
+            30,
+            12.5
+          ],
+          [
+            66,
+            12.5
+          ]
+        ]
+      }
+    ],
+    "ports": [
+      {
+        "name": "alginate",
+        "role": "inlet",
+        "xy_mm": [
+          8,
+          12.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      },
+      {
+        "name": "sheath1",
+        "role": "inlet",
+        "xy_mm": [
+          20,
+          4.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      },
+      {
+        "name": "sheath2",
+        "role": "inlet",
+        "xy_mm": [
+          20,
+          20.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      },
+      {
+        "name": "to_bath",
+        "role": "outlet",
+        "xy_mm": [
+          66,
+          12.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      }
+    ],
+    "process_check": "all chipbench.check() rules pass against the ASSUMED form_open limits in process.yaml",
+    "external": {
+      "restrictor_each_sheath_inlet": "27G x 1/2 in blunt needle in line",
+      "core_tube": "1 mm ID silicone, 300 mm (shorten to 100 mm if the alginate is thicker than about 300 mPa.s)",
+      "outlet": "18G needle + 100 mm of 1 mm ID tube, end submerged 5-10 mm in the bath, pointing sideways",
+      "bath": "2% w/v calcium chloride in a petri dish"
+    },
+    "liquids": {
+      "core": "1% w/v food-grade sodium alginate + food dye; viscosity NOT known for this grade (literature spans roughly 50 to 500 mPa.s at 1%); density about 1005 kg/m3",
+      "sheath": "water, 1 mPa.s (no calcium on the chip)",
+      "bath": "calcium chloride 20 g/L"
+    },
+    "intended_heads_mm": {
+      "core": "200 to 600, searched by the controller",
+      "sheath": "30 to 200"
+    },
+    "readout": {
+      "in_chip": "dyed core width across the 1.0 mm outlet channel (blue or red channel profile)",
+      "product": "thread diameter in the dish against the stage micrometer"
+    },
+    "predicted": {
+      "table": [
+        {
+          "assumed_core_viscosity_mPas": 50,
+          "head_core_mm": 200,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 117.26,
+          "q_sheath_total_ul_min": 233.253,
+          "core_width_in_chip_mm_plug_flow": 0.335,
+          "core_width_in_chip_mm_centreline": 0.223,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.461,
+          "v_out_mm_s": 11.684,
+          "Re_out": 7.789,
+          "residence_out_channel_s": 3.081
+        },
+        {
+          "assumed_core_viscosity_mPas": 50,
+          "head_core_mm": 400,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 236.735,
+          "q_sheath_total_ul_min": 225.832,
+          "core_width_in_chip_mm_plug_flow": 0.512,
+          "core_width_in_chip_mm_centreline": 0.341,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.666,
+          "v_out_mm_s": 15.419,
+          "Re_out": 10.279,
+          "residence_out_channel_s": 2.335
+        },
+        {
+          "assumed_core_viscosity_mPas": 50,
+          "head_core_mm": 600,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 356.211,
+          "q_sheath_total_ul_min": 218.411,
+          "core_width_in_chip_mm_plug_flow": 0.62,
+          "core_width_in_chip_mm_centreline": 0.413,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.83,
+          "v_out_mm_s": 19.154,
+          "Re_out": 12.769,
+          "residence_out_channel_s": 1.879
+        },
+        {
+          "assumed_core_viscosity_mPas": 50,
+          "head_core_mm": 400,
+          "head_sheath_mm": 30,
+          "q_core_ul_min": 237.843,
+          "q_sheath_total_ul_min": 105.495,
+          "core_width_in_chip_mm_plug_flow": 0.693,
+          "core_width_in_chip_mm_centreline": 0.462,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.976,
+          "v_out_mm_s": 11.445,
+          "Re_out": 7.63,
+          "residence_out_channel_s": 3.146
+        },
+        {
+          "assumed_core_viscosity_mPas": 50,
+          "head_core_mm": 400,
+          "head_sheath_mm": 120,
+          "q_core_ul_min": 234.52,
+          "q_sheath_total_ul_min": 466.505,
+          "core_width_in_chip_mm_plug_flow": 0.335,
+          "core_width_in_chip_mm_centreline": 0.223,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.461,
+          "v_out_mm_s": 23.368,
+          "Re_out": 15.578,
+          "residence_out_channel_s": 1.541
+        },
+        {
+          "assumed_core_viscosity_mPas": 50,
+          "head_core_mm": 600,
+          "head_sheath_mm": 200,
+          "q_core_ul_min": 351.042,
+          "q_sheath_total_ul_min": 779.982,
+          "core_width_in_chip_mm_plug_flow": 0.31,
+          "core_width_in_chip_mm_centreline": 0.207,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.436,
+          "v_out_mm_s": 37.701,
+          "Re_out": 25.134,
+          "residence_out_channel_s": 0.955
+        },
+        {
+          "assumed_core_viscosity_mPas": 200,
+          "head_core_mm": 200,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 29.506,
+          "q_sheath_total_ul_min": 238.703,
+          "core_width_in_chip_mm_plug_flow": 0.11,
+          "core_width_in_chip_mm_centreline": 0.073,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.229,
+          "v_out_mm_s": 8.94,
+          "Re_out": 5.96,
+          "residence_out_channel_s": 4.027
+        },
+        {
+          "assumed_core_viscosity_mPas": 200,
+          "head_core_mm": 400,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 59.57,
+          "q_sheath_total_ul_min": 236.836,
+          "core_width_in_chip_mm_plug_flow": 0.201,
+          "core_width_in_chip_mm_centreline": 0.134,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.326,
+          "v_out_mm_s": 9.88,
+          "Re_out": 6.587,
+          "residence_out_channel_s": 3.644
+        },
+        {
+          "assumed_core_viscosity_mPas": 200,
+          "head_core_mm": 600,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 89.633,
+          "q_sheath_total_ul_min": 234.969,
+          "core_width_in_chip_mm_plug_flow": 0.276,
+          "core_width_in_chip_mm_centreline": 0.184,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.401,
+          "v_out_mm_s": 10.82,
+          "Re_out": 7.213,
+          "residence_out_channel_s": 3.327
+        },
+        {
+          "assumed_core_viscosity_mPas": 200,
+          "head_core_mm": 400,
+          "head_sheath_mm": 30,
+          "q_core_ul_min": 59.848,
+          "q_sheath_total_ul_min": 116.551,
+          "core_width_in_chip_mm_plug_flow": 0.339,
+          "core_width_in_chip_mm_centreline": 0.226,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.466,
+          "v_out_mm_s": 5.88,
+          "Re_out": 3.92,
+          "residence_out_channel_s": 6.122
+        },
+        {
+          "assumed_core_viscosity_mPas": 200,
+          "head_core_mm": 400,
+          "head_sheath_mm": 120,
+          "q_core_ul_min": 59.012,
+          "q_sheath_total_ul_min": 477.407,
+          "core_width_in_chip_mm_plug_flow": 0.11,
+          "core_width_in_chip_mm_centreline": 0.073,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.229,
+          "v_out_mm_s": 17.881,
+          "Re_out": 11.92,
+          "residence_out_channel_s": 2.013
+        },
+        {
+          "assumed_core_viscosity_mPas": 200,
+          "head_core_mm": 600,
+          "head_sheath_mm": 200,
+          "q_core_ul_min": 88.333,
+          "q_sheath_total_ul_min": 796.3,
+          "core_width_in_chip_mm_plug_flow": 0.1,
+          "core_width_in_chip_mm_centreline": 0.067,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.216,
+          "v_out_mm_s": 29.488,
+          "Re_out": 19.659,
+          "residence_out_channel_s": 1.221
+        },
+        {
+          "assumed_core_viscosity_mPas": 500,
+          "head_core_mm": 200,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 11.818,
+          "q_sheath_total_ul_min": 239.802,
+          "core_width_in_chip_mm_plug_flow": 0.047,
+          "core_width_in_chip_mm_centreline": 0.031,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.144,
+          "v_out_mm_s": 8.387,
+          "Re_out": 5.592,
+          "residence_out_channel_s": 4.292
+        },
+        {
+          "assumed_core_viscosity_mPas": 500,
+          "head_core_mm": 400,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 23.859,
+          "q_sheath_total_ul_min": 239.054,
+          "core_width_in_chip_mm_plug_flow": 0.091,
+          "core_width_in_chip_mm_centreline": 0.06,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.205,
+          "v_out_mm_s": 8.764,
+          "Re_out": 5.843,
+          "residence_out_channel_s": 4.108
+        },
+        {
+          "assumed_core_viscosity_mPas": 500,
+          "head_core_mm": 600,
+          "head_sheath_mm": 60,
+          "q_core_ul_min": 35.9,
+          "q_sheath_total_ul_min": 238.306,
+          "core_width_in_chip_mm_plug_flow": 0.131,
+          "core_width_in_chip_mm_centreline": 0.087,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.252,
+          "v_out_mm_s": 9.14,
+          "Re_out": 6.093,
+          "residence_out_channel_s": 3.939
+        },
+        {
+          "assumed_core_viscosity_mPas": 500,
+          "head_core_mm": 400,
+          "head_sheath_mm": 30,
+          "q_core_ul_min": 23.971,
+          "q_sheath_total_ul_min": 118.779,
+          "core_width_in_chip_mm_plug_flow": 0.168,
+          "core_width_in_chip_mm_centreline": 0.112,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.292,
+          "v_out_mm_s": 4.758,
+          "Re_out": 3.172,
+          "residence_out_channel_s": 7.566
+        },
+        {
+          "assumed_core_viscosity_mPas": 500,
+          "head_core_mm": 400,
+          "head_sheath_mm": 120,
+          "q_core_ul_min": 23.636,
+          "q_sheath_total_ul_min": 479.604,
+          "core_width_in_chip_mm_plug_flow": 0.047,
+          "core_width_in_chip_mm_centreline": 0.031,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.144,
+          "v_out_mm_s": 16.775,
+          "Re_out": 11.183,
+          "residence_out_channel_s": 2.146
+        },
+        {
+          "assumed_core_viscosity_mPas": 500,
+          "head_core_mm": 600,
+          "head_sheath_mm": 200,
+          "q_core_ul_min": 35.379,
+          "q_sheath_total_ul_min": 799.589,
+          "core_width_in_chip_mm_plug_flow": 0.042,
+          "core_width_in_chip_mm_centreline": 0.028,
+          "thread_dia_mm_zhu_scaling_1mm_tube": 0.137,
+          "v_out_mm_s": 27.832,
+          "Re_out": 18.555,
+          "residence_out_channel_s": 1.293
+        }
+      ],
+      "basis": "resistance network with a Newtonian core of the assumed viscosity; core width from chipbench predict(kind=flow_focus), which assumes equal viscosities and is therefore only a bracket; thread diameter from Zhu et al. 2026, D_f/D_c = 0.65 (Q_i/Q_sheath)^0.5 with D_c taken as the 1 mm outlet tube, an extrapolation from a 0.58 mm glass capillary with a PEG/dextran system",
+      "first_measurement_needed": "time 0.2 g of alginate through the core line at 400 mm head; that fixes the viscosity column to use"
+    }
+  },
+  "coflow_wall_chip": {
+    "rank": 3,
+    "purpose": "Two streams side by side in a 1.0 x 0.3 mm channel. (a) First light: dyed water against clear water, interface position as a head-ratio meter. (b) Headline: calcium chloride against sodium carbonate or sodium silicate, a mineral wall grows on the interface and the controller places it.",
+    "channels": [
+      {
+        "name": "inA",
+        "width_mm": 0.5,
+        "depth_mm": 0.3,
+        "length_mm": 15.21,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 2.28,
+        "role": "stream A inlet",
+        "centerline_mm": [
+          [
+            8,
+            6.5
+          ],
+          [
+            16,
+            6.5
+          ],
+          [
+            20,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "inB",
+        "width_mm": 0.5,
+        "depth_mm": 0.3,
+        "length_mm": 15.21,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 2.28,
+        "role": "stream B inlet",
+        "centerline_mm": [
+          [
+            8,
+            18.5
+          ],
+          [
+            16,
+            18.5
+          ],
+          [
+            20,
+            12.5
+          ]
+        ]
+      },
+      {
+        "name": "main",
+        "width_mm": 1.0,
+        "depth_mm": 0.3,
+        "length_mm": 47.0,
+        "fluid_viscosity_mPas": 1.0,
+        "volume_ul": 14.1,
+        "role": "co-flow channel, view anywhere from x = 22 to 65",
+        "centerline_mm": [
+          [
+            20,
+            12.5
+          ],
+          [
+            67,
+            12.5
+          ]
+        ]
+      }
+    ],
+    "ports": [
+      {
+        "name": "A",
+        "role": "inlet",
+        "xy_mm": [
+          8,
+          6.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      },
+      {
+        "name": "B",
+        "role": "inlet",
+        "xy_mm": [
+          8,
+          18.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      },
+      {
+        "name": "waste",
+        "role": "outlet",
+        "xy_mm": [
+          67,
+          12.5
+        ],
+        "dia_mm": 1.3,
+        "blind_depth_mm": 3.0,
+        "needle": "18G blunt, pierced through film"
+      }
+    ],
+    "process_check": "all chipbench.check() rules pass against the ASSUMED form_open limits in process.yaml",
+    "external": {
+      "restrictor_each_inlet": "30G x 1/2 in blunt needle in line",
+      "outlet": "18G needle + 100 mm tube, end submerged in a waste dish"
+    },
+    "liquids": {
+      "first_light": "A: water + blue food dye, B: water; both 1.0 mPa.s",
+      "wall": "A: calcium chloride 0.5 mol/L (55 g/L anhydrous), about 1.1 mPa.s; B: sodium carbonate 0.5 mol/L (53 g/L washing soda, anhydrous basis), about 1.3 mPa.s, or sodium silicate solution diluted 1:4 (viscosity not known). Viscosities assumed, model run at 1.0"
+    },
+    "intended_heads_mm": {
+      "A": "60 to 300, searched by the controller",
+      "B": 100
+    },
+    "readout": {
+      "first_light": "position of the colour step across the channel at x = 30 (blue channel profile), in mm from the A wall",
+      "wall": "position and thickness of the dark line (precipitate scatters transmitted light) along the channel, over time"
+    },
+    "predicted": {
+      "table": [
+        {
+          "head_A_mm": 100,
+          "head_B_mm": 100,
+          "q_A_ul_min": 66.67,
+          "q_B_ul_min": 66.67,
+          "interface_from_A_wall_mm": 0.5,
+          "v_main_mm_s": 7.408,
+          "Re_main": 3.419,
+          "residence_main_s": 6.345,
+          "diffusion_blur_at_outlet_mm": 0.113,
+          "wall_shear_Pa": 0.148
+        },
+        {
+          "head_A_mm": 60,
+          "head_B_mm": 100,
+          "q_A_ul_min": 39.176,
+          "q_B_ul_min": 67.496,
+          "interface_from_A_wall_mm": 0.367,
+          "v_main_mm_s": 5.926,
+          "Re_main": 2.735,
+          "residence_main_s": 7.931,
+          "diffusion_blur_at_outlet_mm": 0.126,
+          "wall_shear_Pa": 0.119
+        },
+        {
+          "head_A_mm": 80,
+          "head_B_mm": 100,
+          "q_A_ul_min": 52.923,
+          "q_B_ul_min": 67.083,
+          "interface_from_A_wall_mm": 0.441,
+          "v_main_mm_s": 6.667,
+          "Re_main": 3.077,
+          "residence_main_s": 7.05,
+          "diffusion_blur_at_outlet_mm": 0.119,
+          "wall_shear_Pa": 0.133
+        },
+        {
+          "head_A_mm": 150,
+          "head_B_mm": 100,
+          "q_A_ul_min": 101.037,
+          "q_B_ul_min": 65.637,
+          "interface_from_A_wall_mm": 0.606,
+          "v_main_mm_s": 9.26,
+          "Re_main": 4.274,
+          "residence_main_s": 5.076,
+          "diffusion_blur_at_outlet_mm": 0.101,
+          "wall_shear_Pa": 0.185
+        },
+        {
+          "head_A_mm": 200,
+          "head_B_mm": 100,
+          "q_A_ul_min": 135.405,
+          "q_B_ul_min": 64.604,
+          "interface_from_A_wall_mm": 0.677,
+          "v_main_mm_s": 11.112,
+          "Re_main": 5.128,
+          "residence_main_s": 4.23,
+          "diffusion_blur_at_outlet_mm": 0.092,
+          "wall_shear_Pa": 0.222
+        },
+        {
+          "head_A_mm": 300,
+          "head_B_mm": 100,
+          "q_A_ul_min": 204.14,
+          "q_B_ul_min": 62.538,
+          "interface_from_A_wall_mm": 0.765,
+          "v_main_mm_s": 14.815,
+          "Re_main": 6.838,
+          "residence_main_s": 3.172,
+          "diffusion_blur_at_outlet_mm": 0.08,
+          "wall_shear_Pa": 0.296
+        },
+        {
+          "head_A_mm": 50,
+          "head_B_mm": 50,
+          "q_A_ul_min": 33.335,
+          "q_B_ul_min": 33.335,
+          "interface_from_A_wall_mm": 0.5,
+          "v_main_mm_s": 3.704,
+          "Re_main": 1.709,
+          "residence_main_s": 12.689,
+          "diffusion_blur_at_outlet_mm": 0.159,
+          "wall_shear_Pa": 0.074
+        },
+        {
+          "head_A_mm": 200,
+          "head_B_mm": 200,
+          "q_A_ul_min": 133.339,
+          "q_B_ul_min": 133.339,
+          "interface_from_A_wall_mm": 0.5,
+          "v_main_mm_s": 14.815,
+          "Re_main": 6.838,
+          "residence_main_s": 3.172,
+          "diffusion_blur_at_outlet_mm": 0.08,
+          "wall_shear_Pa": 0.296
+        }
+      ],
+      "interface_basis": "width fraction = flow fraction, valid for equal viscosities in a channel much wider than deep (here 3.3:1, so expect a few percent departure)",
+      "not_predicted": "whether calcium carbonate forms a coherent wall or loose particles in co-flow; how the interface moves once a solid wall separates the streams"
+    }
+  }
+}

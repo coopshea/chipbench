@@ -1,0 +1,196 @@
+{
+ "name": "mixer_straight",
+ "process": "form_open",
+ "size": [
+  75,
+  25,
+  4.0
+ ],
+ "notes": "Straight run, 51 mm. Baseline: diffusion only. Assumed: water-like dyes at 1 mPa.s, dye diffusivity 5e-10 m2/s, inlet tubes 1 mm bore x 300 mm, both reservoirs 100 mm above the outlet. Predicted, not measured. The three chips share heads, not flow rate, so they run at different speeds.",
+ "limits": {
+  "status": "assumed. Form 4; Precision Model resin is the finer option here but is opaque.",
+  "min_width": 0.25,
+  "min_depth": 0.2,
+  "max_aspect": 3.0,
+  "min_wall": 0.4,
+  "min_floor": 1.0,
+  "edge_margin": 2.0,
+  "port_dias": [
+   0.9,
+   1.3,
+   1.6,
+   2.0
+  ],
+  "min_port_pitch": 5.0
+ },
+ "checks": [
+  {
+   "check": "width inA",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.25"
+  },
+  {
+   "check": "depth inA",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.2"
+  },
+  {
+   "check": "aspect inA",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width inB",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.25"
+  },
+  {
+   "check": "depth inB",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.2"
+  },
+  {
+   "check": "aspect inB",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "width mix",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.25"
+  },
+  {
+   "check": "depth mix",
+   "pass": true,
+   "detail": "0.5 mm, limit 0.2"
+  },
+  {
+   "check": "aspect mix",
+   "pass": true,
+   "detail": "depth/width 1.00, limit 3.0"
+  },
+  {
+   "check": "inside body",
+   "pass": true,
+   "detail": "network bounds (7.2, 5.7, 67.8, 19.3), body 75 x 25, margin 2.0"
+  },
+  {
+   "check": "floor",
+   "pass": true,
+   "detail": "3.50 mm, limit 1.0"
+  },
+  {
+   "check": "port dia A",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia B",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port dia out",
+   "pass": true,
+   "detail": "1.6 mm, allowed [0.9, 1.3, 1.6, 2.0]"
+  },
+  {
+   "check": "port spacing A/B",
+   "pass": true,
+   "detail": "12.0 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing A/out",
+   "pass": true,
+   "detail": "59.3 mm, limit 5.0"
+  },
+  {
+   "check": "port spacing B/out",
+   "pass": true,
+   "detail": "59.3 mm, limit 5.0"
+  },
+  {
+   "check": "port on channel A",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel B",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "port on channel out",
+   "pass": true,
+   "detail": "port centre must sit on a channel"
+  },
+  {
+   "check": "each network has inlet and outlet",
+   "pass": true,
+   "detail": "network of 4 nodes has ['inlet', 'outlet']"
+  }
+ ],
+ "passed": true,
+ "flows": [
+  {
+   "channel": "inA",
+   "from": [
+    8.0,
+    6.5
+   ],
+   "to": [
+    16.0,
+    12.5
+   ],
+   "len_mm": 10.0,
+   "q_ul_min": 836.768708300857,
+   "v_mm_s": 55.78458055339047,
+   "Re": 27.892290276695235,
+   "dp_Pa": 72.36918558277682
+  },
+  {
+   "channel": "inB",
+   "from": [
+    8.0,
+    18.5
+   ],
+   "to": [
+    16.0,
+    12.5
+   ],
+   "len_mm": 10.0,
+   "q_ul_min": 836.7687083008583,
+   "v_mm_s": 55.78458055339056,
+   "Re": 27.89229027669528,
+   "dp_Pa": 72.36918558277694
+  },
+  {
+   "channel": "mix",
+   "from": [
+    16.0,
+    12.5
+   ],
+   "to": [
+    67.0,
+    12.5
+   ],
+   "len_mm": 51.0,
+   "q_ul_min": 1673.5374166017166,
+   "v_mm_s": 111.56916110678112,
+   "Re": 55.78458055339056,
+   "dp_Pa": 738.1656929443247
+  }
+ ],
+ "prediction": {
+  "kind": "mixer",
+  "Pe": 111569.16110678112,
+  "diffusion_only_length_mm": 55784.58055339055,
+  "channel_length_mm": 51.0,
+  "basis": "length for diffusion alone across the full width, L = U w^2 / D; a mixer that works reaches uniform colour in far less"
+ },
+ "solid": {
+  "valid": true,
+  "solids": 1,
+  "void_ul": 41.57
+ }
+}

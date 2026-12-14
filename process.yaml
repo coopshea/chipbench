@@ -1,0 +1,43 @@
+# Process limits used by the checks. All mm.
+# status: "assumed" = from general guidance, not measured on this printer or mill.
+# Print or cut designs/coupon_*.py, measure which channels come out, then edit these numbers.
+
+form_enclosed:
+  status: assumed. Printer is a Form 4 (50 um pixels); Clear V5 for see-through chips. Replace after the coupon print.
+  min_width: 0.5
+  min_depth: 0.5
+  max_aspect: 3.0
+  min_wall: 0.5
+  min_roof: 0.4
+  min_floor: 1.0
+  edge_margin: 1.5
+  max_len_over_width: 120   # channel length / smallest cross-section side; resin wash-out heuristic
+  port_dias: [0.9, 1.3, 1.6, 2.0]   # 21G needle 0.82 OD, 18G needle 1.27 OD, 1/16 in tubing 1.59 OD
+  min_port_pitch: 5.0
+
+form_open:
+  status: assumed. Form 4; Precision Model resin is the finer option here but is opaque.
+  min_width: 0.25
+  min_depth: 0.2
+  max_aspect: 3.0
+  min_wall: 0.4
+  min_floor: 1.0
+  edge_margin: 2.0          # film needs a land to stick to
+  port_dias: [0.9, 1.3, 1.6, 2.0]
+  min_port_pitch: 5.0
+
+cnc_open:
+  status: cutters from PocketNC/inventory/inventory.json (2026-11-10); cut quality in acrylic not tested
+  min_width: 0.2
+  min_depth: 0.05
+  max_aspect: 2.0
+  min_wall: 0.4
+  min_floor: 1.0
+  edge_margin: 2.0
+  port_dias: [0.8, 1.6, 2.0]   # 0.794 and 1.5875 end mills plunge these; 2.0 is interpolated
+  min_port_pitch: 5.0
+  tools:
+    - {id: EM-0.2-FLAT-2F-UNC, dia: 0.2, flute: 0.4}
+    - {id: EM-1/32-FLAT-3F, dia: 0.794, flute: 2.3}
+    - {id: EM-1/16-FLAT-4F, dia: 1.5875, flute: 4.76}
+    - {id: EM-1/8-FLAT-2F, dia: 3.175, flute: 12.7}
